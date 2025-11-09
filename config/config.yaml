@@ -1,0 +1,52 @@
+# AI Interior Design Configuration
+
+# Model Settings
+models:
+  interior_synthesis:
+    model_id: "runwayml/stable-diffusion-v1-5"
+    controlnet_model: "lllyasviel/control_v11p_sd15_canny"
+    device: "cuda"  # or "cpu"
+    num_inference_steps: 30
+    guidance_scale: 7.5
+    controlnet_conditioning_scale: 0.8
+
+  scene_analyzer:
+    model: "gemini-1.5-flash"
+    max_objects: 20
+
+  product_search:
+    max_results_per_item: 10
+    search_timeout: 30
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "*"
+  max_upload_size_mb: 10
+
+# Business Logic
+credits:
+  free_modifications: 3
+  credit_per_modification: 1
+  credit_per_product_search: 2
+
+# Image Processing
+image:
+  max_size: 1024
+  allowed_formats:
+    - "JPEG"
+    - "PNG"
+    - "JPG"
+
+# Caching
+cache:
+  enabled: true
+  directory: "./data/cache"
+  max_age_hours: 24
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
